@@ -452,7 +452,8 @@ HTML = r'''<!DOCTYPE html>
     .tscroll th:nth-child(7),.tscroll td:nth-child(7){width:56px!important;padding-left:4px;padding-right:4px}
     .tscroll td{padding-top:8px;padding-bottom:8px;font-size:12.5px}
     .tscroll input[type=number],.tscroll select{width:100%;min-width:40px;padding:4px 6px;font-size:12.5px}
-    .tscroll .ico{width:26px;height:26px;margin-right:5px}
+    /* 图标高度固定、宽度按比例：竖向长条的信物图缩进正方盒会留上下空白，看着像被裁 */
+    .tscroll .ico{width:auto;height:30px;max-width:44px;object-fit:contain;margin-right:6px}
     .ghead{flex-wrap:wrap;gap:6px 8px;padding:11px 12px}
     .ghead .t{font-size:14px}
     .bar{flex-wrap:wrap;gap:8px 14px;padding:10px 12px;overflow-x:auto}
@@ -615,7 +616,7 @@ HTML = r'''<!DOCTYPE html>
       <a href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener noreferrer"
          title="powered by dsh"><img src="img/dsh-badge.png" width="121" height="20"
          alt="powered by dsh" style="vertical-align:middle;border:0"></a>
-      <span class="ver" style="margin-left:10px;vertical-align:middle">v1.2.2</span>
+      <span class="ver" style="margin-left:10px;vertical-align:middle">v1.2.3</span>
     </div>
   </div>
 </div>
@@ -959,7 +960,7 @@ function renderNotice(){
     warn = true;
     if (se && now <= se){
       html = '<b>活动关卡已关闭，商店兑换还剩 ' + fmtSpan(se - now) + '。</b>' +
-        '<span class="sub">兑换截止 ' + a.shopEnd + '，手上的代币还能用。</span>';
+        '<span class="sub">兑换截止 ' + a.shopEnd + '。</span>';
     } else {
       html = '<b>该活动已经结束。</b><span class="sub">页面数据仅供存档参考。</span>';
     }
@@ -978,7 +979,8 @@ function renderNotice(){
   // 只在「真落后」时提醒：有阶段已经开放，但数据里还没有它的关卡。
   // 单纯数据放了一天不算落后——活动数据本来就不天天变，天天喊反而让人以为永远不是最新的。
   var lag = (typeof staleKind === 'function') ? staleKind() : null;
-  if (lag)
+  // 已经在倒计时下一个阶段了，就别再叠一句「数据还没进来」，那是同一件事
+  if (lag && !isCd)
     html += '<span class="sub">数据抓取自 ' + (DATA.built || '较早') + '，新开放的阶段还没进来，请点击「同步最新数据」按钮。</span>';
   var _ne = NEXT_EVENT, _neT = parseDT(_ne.start);
   // 「下一个活动」如果就是当前活动本身，就别重复报一次
@@ -1959,7 +1961,10 @@ function collectNotices(){
   out.forEach(function(n){ if (!seen[n.id]){ seen[n.id] = 1; uniq.push(n); } });
   // 同一个活动里，「act:」与「first:」讲的是同一件事，只留 act:
   var hasAct = uniq.some(function(n){ return /^act:/.test(String(n.id)); });
+  var hasFirst = uniq.some(function(n){ return /^first:/.test(String(n.id)); });
   if (hasAct) uniq = uniq.filter(function(n){ return !/^first:/.test(String(n.id)); });
+  // 活动刚开，「活动已开启」已经把话说完了，同一时刻跳出来的第一阶段通知就别再重复一遍
+  if (hasAct || hasFirst) uniq = uniq.filter(function(n){ return !/^phase:/.test(String(n.id)); });
   // 活动还没到开放时间：别报「已开启」。等时间到了，刷新页面自然就出来了。
   var _st0 = parseDT(DATA.activity && DATA.activity.start);
   if (_st0 && Date.now() < _st0 && !FORCE_SYNC_POPUP){
