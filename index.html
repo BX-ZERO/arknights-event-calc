@@ -1656,13 +1656,17 @@ setTimeout(function(){
 /* ---------- 新阶段开放但数据没更新时的提醒 ---------- */
 var FORCE_SYNC_POPUP = false;       // 调试开关，发布版固定 false
 function phaseHasData(nm){
-  // 该阶段里的关卡有没有出现在「可刷常规掉落」列表里
+  // 判断「这一批关卡的数据是不是在阶段开放之后才抓的」
+  // 抓取时间早于阶段开放时间 → 页面里还没有这一批，该提醒用户同步
+  var ph = (DATA.phases || []).filter(function(p){ return String(p.name) === String(nm); })[0];
+  var pst = parseDT(ph && ph.start);
+  var bt  = parseDT(DATA.built);
+  if (pst && bt) return bt >= pst;
+  // 没有 built 时间时退回旧判据：阶段内的关卡代号是否已出现在关卡列表里
   var codes = (DATA.oneTime || []).filter(function(o){
     return o.kind === 'stage' && o.phase === nm;
-  }).map(function(o){ return String(o.name || '').split(' ')[0]; });
+  }).map(function(o){ return String(o.name || '').replace(/^通关/, '').split(' ')[0]; });
   if (!codes.length) return false;
-  // 代号出现在关卡列表里就算有数据。EX/S 关（regular=false、token=0）
-  // 也算——它们本来就不刷代币，只用来判断 wiki 有没有补上这一批。
   return codes.some(function(c){
     return (DATA.stages || []).some(function(s){ return s.code === c; });
   });
@@ -1899,8 +1903,21 @@ function collectNotices(){
   var hasAct = uniq.some(function(n){ return /^act:/.test(String(n.id)); });
   var hasFirst = uniq.some(function(n){ return /^first:/.test(String(n.id)); });
   if (hasAct) uniq = uniq.filter(function(n){ return !/^first:/.test(String(n.id)); });
-  // 活动刚开，「活动已开启」已经把话说完了，同一时刻跳出来的第一阶段通知就别再重复一遍
-  if (hasAct || hasFirst) uniq = uniq.filter(function(n){ return !/^phase:/.test(String(n.id)); });
+  // 活动刚开，「活动已开启」已经把话说完了，同一时刻跳出来的第一阶段通知就别再重复一遍。
+  // 但后面单独开放的阶段（如「嬉闹惊梦」）要留，那是独立的一条动态。
+  if (hasAct || hasFirst){
+    var _stA = parseDT(DATA.activity && DATA.activity.start);
+    uniq = uniq.filter(function(n){
+      var id = String(n.id);
+      if (!/^phase:/.test(id)) return true;
+      var nm = id.slice(6);
+      var ph = (DATA.phases || []).filter(function(p){ return String(p.name) === nm; })[0];
+      var pst = parseDT(ph && ph.start);
+      // 晚于活动开放时间 12 小时以上，说明是后续单独开放的阶段，保留
+      if (_stA && pst && (pst - _stA) > 12 * 3600 * 1000) return true;
+      return false;
+    });
+  }
   // 活动还没到开放时间：别报「已开启」。等时间到了，刷新页面自然就出来了。
   var _st0 = parseDT(DATA.activity && DATA.activity.start);
   if (_st0 && Date.now() < _st0 && !FORCE_SYNC_POPUP){
