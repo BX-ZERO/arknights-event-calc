@@ -94,7 +94,7 @@
    "code": "DS-EX-1",
    "sanity": 0,
    "token": 0,
-   "first": 0,
+   "first": 40,
    "regular": false,
    "phase": "嬉闹惊梦"
   },
@@ -102,7 +102,7 @@
    "code": "DS-EX-2",
    "sanity": 0,
    "token": 0,
-   "first": 0,
+   "first": 40,
    "regular": false,
    "phase": "嬉闹惊梦"
   },
@@ -110,7 +110,7 @@
    "code": "DS-EX-3",
    "sanity": 0,
    "token": 0,
-   "first": 0,
+   "first": 60,
    "regular": false,
    "phase": "嬉闹惊梦"
   },
@@ -118,7 +118,7 @@
    "code": "DS-EX-4",
    "sanity": 0,
    "token": 0,
-   "first": 0,
+   "first": 60,
    "regular": false,
    "phase": "嬉闹惊梦"
   },
@@ -126,7 +126,7 @@
    "code": "DS-EX-5",
    "sanity": 0,
    "token": 0,
-   "first": 0,
+   "first": 60,
    "regular": false,
    "phase": "嬉闹惊梦"
   },
@@ -134,7 +134,7 @@
    "code": "DS-EX-6",
    "sanity": 0,
    "token": 0,
-   "first": 0,
+   "first": 60,
    "regular": false,
    "phase": "嬉闹惊梦"
   },
@@ -142,7 +142,7 @@
    "code": "DS-EX-7",
    "sanity": 0,
    "token": 0,
-   "first": 0,
+   "first": 80,
    "regular": false,
    "phase": "嬉闹惊梦"
   },
@@ -150,7 +150,7 @@
    "code": "DS-EX-8",
    "sanity": 0,
    "token": 0,
-   "first": 0,
+   "first": 80,
    "regular": false,
    "phase": "嬉闹惊梦"
   }
@@ -793,58 +793,58 @@
   },
   {
    "name": "通关DS-EX-1",
-   "token": null,
+   "token": 40,
    "kind": "stage",
-   "open": false,
+   "open": true,
    "src": "嬉闹惊梦"
   },
   {
    "name": "通关DS-EX-2",
-   "token": null,
+   "token": 40,
    "kind": "stage",
-   "open": false,
+   "open": true,
    "src": "嬉闹惊梦"
   },
   {
    "name": "通关DS-EX-3",
-   "token": null,
+   "token": 60,
    "kind": "stage",
-   "open": false,
+   "open": true,
    "src": "嬉闹惊梦"
   },
   {
    "name": "通关DS-EX-4",
-   "token": null,
+   "token": 60,
    "kind": "stage",
-   "open": false,
+   "open": true,
    "src": "嬉闹惊梦"
   },
   {
    "name": "通关DS-EX-5",
-   "token": null,
+   "token": 60,
    "kind": "stage",
-   "open": false,
+   "open": true,
    "src": "嬉闹惊梦"
   },
   {
    "name": "通关DS-EX-6",
-   "token": null,
+   "token": 60,
    "kind": "stage",
-   "open": false,
+   "open": true,
    "src": "嬉闹惊梦"
   },
   {
    "name": "通关DS-EX-7",
-   "token": null,
+   "token": 80,
    "kind": "stage",
-   "open": false,
+   "open": true,
    "src": "嬉闹惊梦"
   },
   {
    "name": "通关DS-EX-8",
-   "token": null,
+   "token": 80,
    "kind": "stage",
-   "open": false,
+   "open": true,
    "src": "嬉闹惊梦"
   }
  ],
