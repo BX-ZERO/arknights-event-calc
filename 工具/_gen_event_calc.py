@@ -907,7 +907,7 @@ function fmtCd(ms){
   return mi + ' 分 ' + se + ' 秒';
 }
 // 下一个整活动的预告，跨活动信息，不属于当前 DATA
-var NEXT_EVENT = { title: '星星不愿入睡', sub: '', start: '2026-12-02 12:00', label: '12 月 2 日 12:00' };
+var NEXT_EVENT = { title: '未许之地', sub: '复刻', start: '2026-12-16 04:00', label: '12 月 16 日 04:00' };
 var _cdTimer = null;
 function tickCd(){
   var now = Date.now();
