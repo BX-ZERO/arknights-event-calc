@@ -912,12 +912,7 @@ function renderNotice(){
     }
   }
 
-  // 只在「真落后」时提醒：有阶段已经开放，但数据里还没有它的关卡。
-  // 单纯数据放了一天不算落后——活动数据本来就不天天变，天天喊反而让人以为永远不是最新的。
-  var lag = (typeof staleKind === 'function') ? staleKind() : null;
-  // 已经在倒计时下一个阶段了，就别再叠一句「数据还没进来」，那是同一件事
-  if (lag && !isCd)
-    html += '<span class="sub">数据抓取自 ' + (DATA.built || '较早') + '，新开放的阶段还没进来，请点击「同步最新数据」按钮。</span>';
+  // 数据落后不再在提示条里提醒，页面上只保留阶段倒计时和下一个活动预告
   var _ne = NEXT_EVENT, _neT = parseDT(_ne.start);
   // 「下一个活动」如果就是当前活动本身，就别重复报一次
   var _neSame = (((DATA.activity || {}).title) || '').indexOf(NEXT_EVENT.title) >= 0;
